@@ -276,7 +276,7 @@ Silahkan lakukan pembayaran untuk melanjutkan proses pesanan.
     id="shippingAddressValue"
     rows="3"
     maxlength="1000"
-    autocomplete="street-address"
+    autocomplete="off"
     placeholder="Alamat lengkap: nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos"></textarea>
 
   <fieldset class="shipping-origin">
@@ -372,6 +372,7 @@ const STATUS_LUNAS = ["done","lunas","selesai","sudah bayar","sudah dibayar","do
 
 let currentWhatsappMessage = "";
 let currentPaymentTotal = 0;
+let permintaanTerakhir = 0;
 
 /* ---------- Utilitas ---------- */
 
@@ -509,8 +510,15 @@ function cekPesanan(){
   btn.disabled = true;
   btn.style.opacity = ".7";
 
-  window.semuraKodeGrup = kode;
-  window.semuraNomorWhatsapp = nomor;
+  /* Bersihkan data pelanggan sebelumnya supaya tidak pernah tampil di pencarian baru */
+  document.getElementById("orderList").innerHTML = "";
+  document.getElementById("shippingAddressValue").value = "";
+  document.getElementById("shippingAddressMessage").textContent = "";
+  window.semuraKodeGrup = "";
+  window.semuraNomorWhatsapp = "";
+
+  /* Hanya jawaban dari pencarian TERAKHIR yang boleh dipakai */
+  const nomorPermintaan = ++permintaanTerakhir;
 
   function selesaiMuat(){
     load.classList.remove("show");
@@ -521,7 +529,11 @@ function cekPesanan(){
   panggilApi(
     { action:"cariPesanan", kodeGrup:kode, nomorWhatsapp:nomor },
     function(res){
+      if(nomorPermintaan !== permintaanTerakhir){ return; }
+
       try{
+        window.semuraKodeGrup = kode;
+        window.semuraNomorWhatsapp = nomor;
         prosesHasilPesanan(res);
       }catch(e){
         console.error(e);
@@ -532,6 +544,8 @@ function cekPesanan(){
       }
     },
     function(){
+      if(nomorPermintaan !== permintaanTerakhir){ return; }
+
       selesaiMuat();
       err.textContent = "Tidak dapat terhubung ke server SEMURA. Periksa koneksi internetmu lalu coba lagi.";
       err.classList.add("show");
