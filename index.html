@@ -7,7 +7,7 @@
 <title>SEMURA - Cek Pesanan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;min-height:100%;margin:0;font-size:16px;overflow-x:hidden}
@@ -172,6 +172,451 @@ button{cursor:pointer}
   .order-card,.result{padding-left:17px;padding-right:17px}
   .title{font-size:1.48rem}
 }
+</style>
+<style>
+
+/* =========================================================
+   SEMURA VISUAL REDESIGN — CSS ONLY
+   Base: latest customer index supplied on 01 Jan 2027.
+   Existing HTML, IDs, API calls and JavaScript are preserved.
+   ========================================================= */
+:root{
+  --berry:#C63868;--berry-dark:#86234D;--rose:#F6D4DF;
+  --lavender:#E9DDF8;--lavender-dark:#7653A2;
+  --cream:#FFF9F5;--sage:#DDEFE7;--ink:#392B3A;
+  --muted:#806F7B;--line:#F0DCE4;
+}
+html,body{font-family:"Inter","Plus Jakarta Sans",sans-serif;color:var(--ink)}
+body{
+  background:
+    radial-gradient(ellipse at 4% 4%,rgba(246,212,223,.95),transparent 30%),
+    radial-gradient(ellipse at 96% 16%,rgba(233,221,248,.88),transparent 31%),
+    radial-gradient(ellipse at 85% 92%,rgba(221,239,231,.72),transparent 27%),
+    linear-gradient(180deg,#FFF9F5 0%,#FFF5F7 55%,#F8F3FC 100%);
+  background-attachment:fixed;
+}
+.page{padding:22px 15px 30px}
+.stage{max-width:440px;gap:17px}
+.logo{width:180px;filter:drop-shadow(0 8px 16px rgba(134,35,77,.12))}
+.order-card,.result{
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(198,56,104,.12);
+  border-radius:27px;padding:25px 21px 22px;
+  box-shadow:0 18px 46px rgba(77,42,61,.10),0 4px 13px rgba(198,56,104,.05);
+}
+.order-card{background:linear-gradient(150deg,#fff 0%,#fff 66%,#FFF0F5 100%)}
+.order-card:before,.result:before{
+  left:0;right:0;height:6px;top:0;
+  background:linear-gradient(90deg,#C63868 0%,#E98EAA 45%,#A78ACF 100%);
+}
+.title,.result-header h2,.payment-title,.book-title,.paket-resi,.bank-number,.payment-total-value{
+  font-family:"Plus Jakarta Sans","Inter",sans-serif;
+  letter-spacing:-.45px;
+}
+.title{font-size:1.58rem;font-weight:800;color:var(--berry-dark)}
+.subtitle{color:#8A7480;font-size:.83rem;line-height:1.65}
+.field label{font-size:.78rem;font-weight:700;color:#604653}
+.field input,.shipping-username,.shipping-address-value{
+  border:1.5px solid #EAD9E1;border-radius:14px;
+  background:#FFFCFD;color:var(--ink);
+}
+.field input:focus,.shipping-username:focus,.shipping-address-value:focus{
+  border-color:#C63868;box-shadow:0 0 0 4px rgba(198,56,104,.11);
+}
+.btn{
+  min-height:49px;height:auto;padding:13px 15px;border-radius:15px;
+  background:linear-gradient(110deg,#D34573,#A92755);
+  box-shadow:0 10px 22px rgba(169,39,85,.22);
+  font-weight:800;letter-spacing:.15px;
+}
+.btn-secondary{background:#F0E8F8;color:#704C94;border:1px solid #E1D4EF;box-shadow:none}
+.result-header{
+  margin:-25px -21px 18px;padding:20px 21px 18px;
+  background:linear-gradient(115deg,#F9E2EA 0%,#F0E8F8 100%);
+  border-radius:0 0 22px 22px;text-align:left;
+}
+.result-header h2{font-size:1.35rem;font-weight:800;color:var(--berry-dark)}
+.result-header p{font-size:.8rem;font-weight:600;color:#795F70}
+.shipping-address{
+  padding:15px;border-radius:19px;
+  background:linear-gradient(135deg,#FFF5F8,#F8F2FC);
+  border:1px solid #EAD9E8;
+}
+.shipping-address-label,.shipping-origin-title{font-weight:800;color:#75465F}
+.shipping-address-hint{line-height:1.55;color:#8D7884}
+.shipping-method{border-bottom-color:#E9DCE5}
+.shipping-origin-option{font-weight:600;color:#5F4A5B}
+.shipping-origin-option input{accent-color:#C63868}
+.shipping-address-value,.shipping-username{font-size:.78rem}
+.shipping-address-save{background:linear-gradient(110deg,#7653A2,#9A73C1);box-shadow:0 8px 18px rgba(118,83,162,.18)}
+.shipping-address-message{font-weight:600}
+.paket-card{
+  background:linear-gradient(135deg,#F1EAF9,#FBF7FF);
+  border:1px solid #E4D9F0;border-radius:19px;padding:15px;
+}
+.paket-title{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;color:#67468A}
+.paket-item{background:#fff;border:1px solid #E8DFF0;border-radius:15px}
+.paket-kurir{color:#7653A2}
+.paket-resi{font-weight:800;color:#4B365D}
+.paket-salin{border-color:#DCCBEA;color:#7653A2}
+.paket-link{color:#7653A2}
+.order-item{
+  padding:15px;border-radius:18px;
+  background:linear-gradient(135deg,#FFF 0%,#FFF6F9 100%);
+  border:1px solid #F0DCE4;box-shadow:0 7px 18px rgba(77,42,61,.045);
+}
+.order-item:nth-child(even){
+  background:linear-gradient(135deg,#FCFAFF 0%,#F2ECFA 100%);
+  border-color:#E7DDF1;
+}
+.book-title{font-size:.96rem;font-weight:800;color:#4A3547}
+.book-price{font-weight:800;color:var(--berry)}
+.item-divider{background:#EDE1E7}
+.item-status-row{font-weight:600;color:#806E7A}
+.payment-badge.unpaid{background:#FFF0D6;color:#A65D00}
+.payment-badge.done{background:#DDF2E6;color:#26734A}
+.shipping-badge{background:#E9E0F4;color:#68458A}
+.grand-total{
+  padding:17px;border:0;border-radius:18px;
+  background:linear-gradient(110deg,#C63868,#8F285B);
+  box-shadow:0 9px 20px rgba(143,40,91,.17);
+}
+.total-label,.total-qty{color:#FFEAF0}
+.total-value{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.12rem;font-weight:800;color:#fff}
+.overall-payment{border-radius:18px;padding:15px}
+.overall-payment.unpaid{background:#FFF5E5;border-color:#F0D8A8}
+.overall-payment.done{background:#EAF6EF;border-color:#CBE6D4}
+.payment-status-title{color:#88747D}
+.payment-card{text-align:center}
+.payment-title{font-weight:800;color:var(--berry-dark)}
+.payment-total-box{
+  background:linear-gradient(120deg,#F9E3EA,#F0E8F8);
+  border:1px solid #EBD9E6;border-radius:18px;
+}
+.payment-total-value{font-weight:800;color:var(--berry-dark)}
+.bank-box{background:linear-gradient(140deg,#F1EAF9,#FCF7FF);border:1px solid #E3D8F0;border-radius:18px}
+.bank-number{font-weight:800;color:#4F356B}
+.copy-btn{border-color:#D6C4E7;color:#6E4A91;border-radius:13px}
+.payment-note{border-radius:15px}
+.whatsapp-btn{background:linear-gradient(110deg,#25B96A,#159957);box-shadow:0 9px 20px rgba(21,153,87,.18)}
+.benefits{gap:9px;flex-wrap:wrap}
+.benefits span{padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(198,56,104,.10);font-weight:600}
+.footer{color:#9A8290}
+@media(max-width:380px){
+  .page{padding-left:12px;padding-right:12px}
+  .order-card,.result{padding-left:17px;padding-right:17px}
+  .result-header{margin-left:-17px;margin-right:-17px;padding-left:17px;padding-right:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+
+
+/* Stronger card palette: more saturated, still soft and readable */
+.order-card{
+  background:linear-gradient(145deg,#FFFFFF 0%,#FFF5F8 58%,#FBE0E9 100%);
+}
+.shipping-address{
+  background:linear-gradient(135deg,#F9DCE7 0%,#F4DDF4 100%);
+  border:1px solid #E8BFD2;
+}
+.paket-card{
+  background:linear-gradient(135deg,#E4D5F5 0%,#EEE3FA 100%);
+  border:1px solid #D7C3EA;
+}
+.order-item{
+  background:linear-gradient(135deg,#FCE3EB 0%,#FFF0F4 100%);
+  border:1px solid #EFC5D4;
+}
+.order-item:nth-child(even){
+  background:linear-gradient(135deg,#E9DDF8 0%,#F3EAFB 100%);
+  border-color:#DCC9EE;
+}
+.order-item .book-title{color:#48283E}
+.order-item .item-meta{color:#755E70}
+.order-item .item-status-row{color:#674E60}
+.payment-total-box{
+  background:linear-gradient(120deg,#F6D3E0 0%,#E9DDF8 100%);
+  border:1px solid #E4C4D9;
+}
+.bank-box{
+  background:linear-gradient(140deg,#E5D8F5 0%,#F1E9FA 100%);
+  border:1px solid #D7C4EA;
+}
+.benefits span:nth-child(1){background:#F8DCE6;border-color:#EFC2D2;color:#8C3155}
+.benefits span:nth-child(2){background:#E8DDF7;border-color:#D9C8ED;color:#67468A}
+.benefits span:nth-child(3){background:#DDEFE7;border-color:#C8E3D7;color:#39745F}
+
+
+/* Unified order summary: item + total + payment status */
+#orderList{
+  margin:0;
+  padding:13px 13px 0;
+  background:linear-gradient(145deg,#F8DCE7 0%,#F2DDF2 54%,#E9DDF8 100%);
+  border:1px solid #E6C5D8;
+  border-bottom:0;
+  border-radius:22px 22px 0 0;
+}
+#orderList .order-item{
+  margin:0 0 10px;
+  background:rgba(255,255,255,.66);
+  border:1px solid rgba(190,119,151,.22);
+  box-shadow:none;
+}
+#orderList .order-item:nth-child(even){
+  background:rgba(255,255,255,.78);
+  border-color:rgba(153,121,184,.22);
+}
+.grand-total{
+  margin:0;
+  border-radius:0;
+  border:1px solid #E6C5D8;
+  border-top:1px solid rgba(255,255,255,.55);
+  border-bottom:0;
+  box-shadow:none;
+}
+.overall-payment{
+  margin:0;
+  border-radius:0 0 22px 22px;
+  border:1px solid #E6C5D8;
+  border-top:1px solid rgba(255,255,255,.55);
+  box-shadow:0 13px 28px rgba(87,43,62,.08);
+}
+.overall-payment.unpaid{
+  background:linear-gradient(110deg,#FFF0D6 0%,#FCEBD9 100%);
+  border-color:#E6C5D8;
+}
+.overall-payment.done{
+  background:linear-gradient(110deg,#DDF2E6 0%,#E8F3E9 100%);
+  border-color:#D1E5D8;
+}
+
+
+/* Fix: remove all unintended gaps between the three summary sections */
+#orderList{
+  display:flow-root!important;
+  margin:0!important;
+  padding:13px 13px 0!important;
+  border-bottom:0!important;
+}
+#orderList .order-item:last-child{margin-bottom:0!important}
+.grand-total{
+  display:flex!important;
+  margin:0!important;
+  border-radius:0!important;
+  border-top:1px solid rgba(255,255,255,.55)!important;
+  border-bottom:0!important;
+}
+.overall-payment{
+  display:flex!important;
+  margin:0!important;
+  border-radius:0 0 22px 22px!important;
+  border-top:1px solid rgba(255,255,255,.55)!important;
+}
+#orderList + .grand-total + .overall-payment{margin-top:0!important}
+
+
+/* Small breathing space below the white book-detail card only */
+#orderList{
+  padding-bottom:13px!important;
+}
+
+
+/* Typography refinement: balanced scale, line-height and spacing */
+html{font-size:16px}
+body{font-size:15px;line-height:1.55;letter-spacing:0}
+.stage{gap:18px}
+.title{
+  font-size:1.48rem;
+  line-height:1.25;
+  letter-spacing:-.65px;
+}
+.subtitle{
+  font-size:.82rem;
+  line-height:1.65;
+  letter-spacing:.05px;
+  margin-top:8px;
+  margin-bottom:21px;
+}
+.field label{
+  font-size:.76rem;
+  line-height:1.4;
+  letter-spacing:.1px;
+  margin-bottom:8px;
+}
+.field input{
+  font-size:.86rem;
+  line-height:1.4;
+  letter-spacing:.1px;
+}
+.btn{
+  font-size:.82rem;
+  line-height:1.35;
+  letter-spacing:.35px;
+}
+.result-header h2{
+  font-size:1.28rem;
+  line-height:1.3;
+  letter-spacing:-.55px;
+}
+.result-header p{
+  font-size:.78rem;
+  line-height:1.5;
+}
+.shipping-address-label,.shipping-origin-title{
+  font-size:.73rem;
+  line-height:1.4;
+  letter-spacing:.15px;
+}
+.shipping-address-hint{
+  font-size:.69rem;
+  line-height:1.55;
+  letter-spacing:0;
+}
+.shipping-origin-option{
+  font-size:.75rem;
+  line-height:1.45;
+}
+.shipping-address-value,.shipping-username{
+  font-size:.76rem;
+  line-height:1.55;
+  letter-spacing:0;
+}
+.shipping-address-message{
+  font-size:.68rem;
+  line-height:1.5;
+}
+.paket-title{
+  font-size:.78rem;
+  line-height:1.4;
+  letter-spacing:-.1px;
+}
+.paket-kurir{
+  font-size:.67rem;
+  line-height:1.4;
+}
+.paket-resi{
+  font-size:.91rem;
+  line-height:1.4;
+  letter-spacing:.1px;
+}
+.paket-catatan,.paket-kosong{
+  font-size:.7rem;
+  line-height:1.55;
+}
+.paket-link{font-size:.7rem;line-height:1.45}
+.paket-salin{font-size:.64rem;letter-spacing:.2px}
+.order-item{padding:14px 15px}
+.book-title{
+  font-size:.91rem;
+  line-height:1.45;
+  letter-spacing:-.2px;
+}
+.book-price{
+  font-size:.8rem;
+  line-height:1.4;
+  letter-spacing:-.1px;
+}
+.item-meta{
+  font-size:.7rem;
+  line-height:1.5;
+  letter-spacing:.05px;
+}
+.item-status-row{
+  font-size:.69rem;
+  line-height:1.45;
+}
+.status-badge{
+  font-size:.61rem;
+  line-height:1.3;
+  letter-spacing:.15px;
+  padding:5px 9px;
+}
+.grand-total{padding:16px 17px}
+.total-label{
+  font-size:.96rem;
+  line-height:1.35;
+  letter-spacing:-.2px;
+}
+.total-qty{
+  font-size:.7rem;
+  line-height:1.4;
+}
+.total-value{
+  font-size:1.08rem;
+  line-height:1.3;
+  letter-spacing:-.35px;
+}
+.overall-payment{gap:11px;padding:14px}
+.payment-status-title{
+  font-size:.68rem;
+  line-height:1.4;
+  letter-spacing:.05px;
+}
+.payment-done-text{
+  font-size:.84rem;
+  line-height:1.35;
+  letter-spacing:.1px;
+}
+.payment-status-description{
+  font-size:.69rem;
+  line-height:1.55;
+  letter-spacing:0;
+}
+.payment-title{
+  font-size:1.3rem;
+  line-height:1.3;
+  letter-spacing:-.5px;
+}
+.payment-subtitle{
+  font-size:.76rem;
+  line-height:1.6;
+}
+.payment-total-label,.bank-label{
+  font-size:.69rem;
+  line-height:1.4;
+}
+.payment-total-value{
+  font-size:1.2rem;
+  line-height:1.3;
+}
+.bank-number{
+  font-size:1.32rem;
+  line-height:1.35;
+  letter-spacing:.6px;
+}
+.bank-owner{
+  font-size:.74rem;
+  line-height:1.5;
+}
+.copy-btn,.copy-total-btn{
+  font-size:.72rem;
+  line-height:1.4;
+}
+.payment-note{
+  font-size:.71rem;
+  line-height:1.6;
+}
+.benefits{
+  font-size:.66rem;
+  line-height:1.4;
+  letter-spacing:.05px;
+}
+.footer{
+  font-size:.65rem;
+  line-height:1.65;
+  letter-spacing:.1px;
+}
+@media(max-width:380px){
+  body{font-size:14px}
+  .title{font-size:1.4rem}
+  .result-header h2{font-size:1.2rem}
+  .book-title{font-size:.88rem}
+  .total-value{font-size:1rem}
+  .payment-done-text{font-size:.8rem}
+  .bank-number{font-size:1.22rem}
+}
+
 </style>
 </head>
 <body>
