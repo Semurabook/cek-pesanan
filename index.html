@@ -81,6 +81,22 @@ button{cursor:pointer}
 .shipping-address{margin:0 0 14px;padding:13px 14px;border-radius:14px;background:#FFF8F9;border:1px solid #EEDADD;text-align:left}
 .shipping-address-label{margin-bottom:5px;font-size:.7rem;font-weight:700;color:#A18388}
 .shipping-address-hint{margin:-2px 0 8px;font-size:.7rem;line-height:1.45;color:#A18388}
+.shipping-method{margin-bottom:12px;padding-bottom:11px;border-bottom:1px solid #F0E0E3}
+.shipping-username{width:100%;height:46px;padding:0 12px;border:1px solid #E7D4D7;border-radius:11px;outline:none;background:#FFFDFC;color:#6F5B5F;font-family:inherit;font-size:.76rem;transition:.2s}
+.shipping-username::placeholder{color:#BCA8AC}
+.shipping-username:focus{border-color:#C98A97;box-shadow:0 0 0 4px rgba(201,138,151,.1)}
+.paket-card{margin-top:12px;padding:14px;border-radius:16px;background:#FFF8F9;border:1px solid #EEDADD}
+.paket-title{margin-bottom:10px;font-size:.78rem;font-weight:700;color:#6F5B5F}
+.paket-item{margin-bottom:9px;padding:12px;border-radius:14px;background:#FFFDFD;border:1px solid #F0E0E3}
+.paket-item:last-child{margin-bottom:0}
+.paket-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.paket-kurir{font-size:.68rem;font-weight:700;color:#A66D78}
+.paket-resi{margin-top:3px;font-family:"Fredoka",sans-serif;font-size:1rem;color:#6F5B5F;word-break:break-all}
+.paket-salin{flex:0 0 auto;border:1px solid #E4C8CD;background:#fff;color:#A66D78;border-radius:10px;font-size:.66rem;font-weight:700;padding:7px 11px}
+.paket-status{margin-top:9px}
+.paket-catatan{margin-top:6px;font-size:.7rem;line-height:1.45;color:#9A8186}
+.paket-link{display:inline-block;margin-top:8px;font-size:.72rem;font-weight:700;color:#A66D78}
+.paket-kosong{font-size:.74rem;line-height:1.5;color:#8C777B}
 .shipping-address-value{
   width:100%;min-height:88px;padding:11px 12px;
   border:1px solid #E7D4D7;border-radius:11px;outline:none;resize:vertical;
@@ -198,16 +214,45 @@ button{cursor:pointer}
 </div>
 
 <div class="shipping-address">
-  <div class="shipping-address-label">Alamat Pengiriman</div>
-  <div class="shipping-address-hint">Cukup isi satu kali. Kehilangan paket akibat penulisan alamat yg tdk lengkap bkn menjadi tanggung jawab Semura</div>
-  <textarea
-    class="shipping-address-value"
-    id="shippingAddressValue"
-    rows="3"
-    maxlength="1000"
-    autocomplete="off"
-    placeholder="Masukkan alamat lengkap, nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos..."></textarea>
-  <div class="shipping-origin">
+  <div class="shipping-method">
+    <div class="shipping-origin-title">Cara Pengiriman</div>
+    <label class="shipping-origin-option">
+      <input type="radio" name="metodePengiriman" value="manual" checked onchange="gantiMetode()">
+      Isi alamat (dikirim manual)
+    </label>
+    <label class="shipping-origin-option">
+      <input type="radio" name="metodePengiriman" value="shopee" onchange="gantiMetode()">
+      Checkout lewat Shopee
+    </label>
+  </div>
+
+  <div id="blokAlamat">
+    <div class="shipping-address-label">Alamat Pengiriman</div>
+    <div class="shipping-address-hint">Cukup isi satu kali. Kehilangan paket akibat penulisan alamat yg tdk lengkap bkn menjadi tanggung jawab Semura</div>
+    <textarea
+      class="shipping-address-value"
+      id="shippingAddressValue"
+      rows="3"
+      maxlength="1000"
+      autocomplete="off"
+      placeholder="Masukkan alamat lengkap, nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos..."></textarea>
+  </div>
+
+  <div id="blokShopee" style="display:none">
+    <div class="shipping-address-label">Username Akun Shopee</div>
+    <div class="shipping-address-hint">Ketik username akun Shopee yang kamu pakai untuk checkout. Pastikan ejaannya benar ya. Alamat pengiriman mengikuti akun Shopee-mu.</div>
+    <input
+      type="text"
+      class="shipping-username"
+      id="usernameShopee"
+      maxlength="40"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      placeholder="Contoh: nama_kamu123">
+  </div>
+
+  <div class="shipping-origin" id="blokAsal">
     <div class="shipping-origin-title">Asal Pengiriman</div>
     <label class="shipping-origin-option">
       <input type="radio" name="asalPengiriman" value="Venue">
@@ -243,6 +288,12 @@ button{cursor:pointer}
 Silahkan lakukan pembayaran untuk melanjutkan proses pesanan.
 </div>
 </div>
+</div>
+
+<div class="paket-card" id="paketCard">
+<div class="paket-title">📦 Lacak Paket</div>
+<div id="paketList"></div>
+<div class="paket-kosong" id="paketKosong">Nomor resi akan muncul di sini setelah pesananmu dikirim. 🤍</div>
 </div>
 
 <div id="instructionWrapper" style="margin-top:14px">
@@ -333,6 +384,7 @@ function showScreen(id){
 function normalisasiNomor(n){
   let v = String(n || "").trim().replace(/\D/g,"");
   if(v.indexOf("62") === 0){ v = "0" + v.substring(2); }
+  if(/^8\d{8,11}$/.test(v)){ v = "0" + v; }
   return v;
 }
 
@@ -431,6 +483,105 @@ function salinKe(teks, tombol, labelSukses, labelAsal){
   }
 }
 
+/* ---------- Cara pengiriman ---------- */
+
+function metodeTerpilih(){
+  const r = document.querySelector('input[name="metodePengiriman"]:checked');
+  return r ? r.value : "manual";
+}
+
+function gantiMetode(){
+  const shopee = metodeTerpilih() === "shopee";
+
+  document.getElementById("blokAlamat").style.display = shopee ? "none" : "";
+  document.getElementById("blokAsal").style.display = shopee ? "none" : "";
+  document.getElementById("blokShopee").style.display = shopee ? "" : "none";
+  document.getElementById("saveAddressButton").textContent =
+    shopee ? "SIMPAN USERNAME" : "SIMPAN ALAMAT";
+  document.getElementById("shippingAddressMessage").textContent = "";
+}
+
+/* ---------- Lacak paket ---------- */
+
+function buatEl(tag, kelas, teks){
+  const e = document.createElement(tag);
+  if(kelas){ e.className = kelas; }
+  if(teks !== undefined && teks !== null){ e.textContent = teks; }
+  return e;
+}
+
+function buatPaketEl(p){
+  const box = buatEl("div", "paket-item");
+
+  const atas = buatEl("div", "paket-top");
+  const kiri = buatEl("div");
+  kiri.appendChild(buatEl("div", "paket-kurir", p.kurirNama || "Kurir"));
+  kiri.appendChild(buatEl("div", "paket-resi", p.resi || "-"));
+
+  const salin = buatEl("button", "paket-salin", "SALIN");
+  salin.type = "button";
+  salin.onclick = function(){
+    salinKe(String(p.resi || ""), salin, "✓", "SALIN");
+  };
+
+  atas.appendChild(kiri);
+  atas.appendChild(salin);
+  box.appendChild(atas);
+
+  const terkirim = p.statusKode === "delivered";
+  const status = buatEl("div", "paket-status");
+  status.appendChild(buatEl(
+    "span",
+    "status-badge " + (terkirim ? "payment-badge done" : "shipping-badge"),
+    p.status || "Menunggu pembaruan"
+  ));
+  box.appendChild(status);
+
+  if(p.catatan){
+    box.appendChild(buatEl("div", "paket-catatan", p.catatan));
+  }
+
+  if(p.waktuKurir){
+    box.appendChild(buatEl("div", "paket-catatan", "Update kurir: " + p.waktuKurir));
+  }
+
+  /* Tautan hanya boleh http(s), supaya data dari luar tidak bisa menyelipkan skrip */
+  if(p.link && /^https?:\/\//i.test(p.link)){
+    const a = buatEl("a", "paket-link", "Lacak di situs kurir");
+    a.href = p.link;
+    a.target = "_blank";
+    a.rel = "noopener";
+    box.appendChild(a);
+  }
+
+  return box;
+}
+
+function tampilkanPaket(daftar, metode, username){
+  const list = document.getElementById("paketList");
+  const kosong = document.getElementById("paketKosong");
+
+  list.innerHTML = "";
+
+  if(metode === "shopee"){
+    kosong.textContent =
+      "Pesananmu dikirim lewat Shopee" +
+      (username ? " (akun: " + username + ")" : "") +
+      ". Pantau statusnya di aplikasi Shopee ya. 🤍";
+    kosong.style.display = "block";
+    return;
+  }
+
+  if(!daftar.length){
+    kosong.textContent = "Nomor resi akan muncul di sini setelah pesananmu dikirim. 🤍";
+    kosong.style.display = "block";
+    return;
+  }
+
+  kosong.style.display = "none";
+  daftar.forEach(function(p){ list.appendChild(buatPaketEl(p)); });
+}
+
 /* ---------- Cek pesanan ---------- */
 
 function cekPesanan(){
@@ -455,6 +606,8 @@ function cekPesanan(){
 
   /* Bersihkan data pelanggan sebelumnya supaya tidak pernah tampil di pencarian baru */
   document.getElementById("orderList").innerHTML = "";
+  document.getElementById("paketList").innerHTML = "";
+  document.getElementById("usernameShopee").value = "";
   document.getElementById("shippingAddressValue").value = "";
   document.getElementById("shippingAddressMessage").textContent = "";
   window.semuraKodeGrup = "";
@@ -525,6 +678,18 @@ function prosesHasilPesanan(response){
   document.querySelectorAll('input[name="asalPengiriman"]').forEach(function(radio){
     radio.checked = radio.value === asalTersimpan;
   });
+
+  const metodeTersimpan =
+    (response.metodePengiriman || first.metodePengiriman || "manual") === "shopee"
+      ? "shopee" : "manual";
+  const usernameTersimpan = response.usernameShopee || first.usernameShopee || "";
+
+  document.querySelectorAll('input[name="metodePengiriman"]').forEach(function(radio){
+    radio.checked = radio.value === metodeTersimpan;
+  });
+
+  document.getElementById("usernameShopee").value = usernameTersimpan;
+  gantiMetode();
 
   document.getElementById("shippingAddressMessage").textContent = "";
 
@@ -621,18 +786,25 @@ function prosesHasilPesanan(response){
     "\n- Pembayaran via: Bank BCA" +
     "\n\nSaya sudah melakukan transfer dan akan mengirimkan bukti pembayaran di chat ini. Mohon dicek ya Kak. Terima kasih! 🤍";
 
+  tampilkanPaket(response.paket || [], metodeTersimpan, usernameTersimpan);
+
   showScreen("resultScreen");
 }
 
 /* ---------- Alamat pengiriman ---------- */
 
 function simpanAlamatPengiriman(){
+  const metode = metodeTerpilih();
+  const shopee = metode === "shopee";
+
   const alamat = document.getElementById("shippingAddressValue").value.trim();
+  const username = document.getElementById("usernameShopee").value.trim().replace(/^@/, "");
   const radio = document.querySelector('input[name="asalPengiriman"]:checked');
   const asalPengiriman = radio ? radio.value : "";
 
   const message = document.getElementById("shippingAddressMessage");
   const button = document.getElementById("saveAddressButton");
+  const labelTombol = shopee ? "SIMPAN USERNAME" : "SIMPAN ALAMAT";
 
   const kode = window.semuraKodeGrup || "";
   const nomor = window.semuraNomorWhatsapp || "";
@@ -642,28 +814,41 @@ function simpanAlamatPengiriman(){
     return;
   }
 
-  if(!alamat){
-    message.textContent = "Alamat pengiriman wajib diisi.";
-    return;
-  }
+  if(shopee){
+    if(!username){
+      message.textContent = "Username Shopee wajib diisi.";
+      return;
+    }
 
-  if(!asalPengiriman){
-    message.textContent = "Silakan pilih asal pengiriman.";
-    return;
-  }
+    if(!/^[A-Za-z0-9._\-]{3,40}$/.test(username)){
+      message.textContent =
+        "Username Shopee tidak valid. Gunakan huruf, angka, titik, garis bawah, atau strip.";
+      return;
+    }
+  }else{
+    if(!alamat){
+      message.textContent = "Alamat pengiriman wajib diisi.";
+      return;
+    }
 
-  if(alamat.length > 1000){
-    message.textContent = "Alamat maksimal 1.000 karakter.";
-    return;
+    if(!asalPengiriman){
+      message.textContent = "Silakan pilih asal pengiriman.";
+      return;
+    }
+
+    if(alamat.length > 1000){
+      message.textContent = "Alamat maksimal 1.000 karakter.";
+      return;
+    }
   }
 
   button.disabled = true;
   button.textContent = "MENYIMPAN...";
-  message.textContent = "Sedang menyimpan alamat...";
+  message.textContent = shopee ? "Sedang menyimpan username..." : "Sedang menyimpan alamat...";
 
   function resetTombol(){
     button.disabled = false;
-    button.textContent = "SIMPAN ALAMAT";
+    button.textContent = labelTombol;
   }
 
   panggilApi(
@@ -671,16 +856,24 @@ function simpanAlamatPengiriman(){
       action:"simpanAlamat",
       kodeGrup:kode,
       nomorWhatsapp:nomor,
-      alamatPengiriman:alamat,
-      asalPengiriman:asalPengiriman
+      alamatPengiriman: shopee ? "" : alamat,
+      asalPengiriman: shopee ? "" : asalPengiriman,
+      metodePengiriman: metode,
+      usernameShopee: shopee ? username : ""
     },
     function(response){
       if(response && response.success){
-        message.textContent = "✓ Alamat berhasil disimpan dan dipakai untuk semua bukumu.";
+        message.textContent = shopee
+          ? "✓ Username Shopee berhasil disimpan."
+          : "✓ Alamat berhasil disimpan dan dipakai untuk semua bukumu.";
+
+        if(shopee){
+          tampilkanPaket([], "shopee", username);
+        }
       }else{
         message.textContent = response && response.message
           ? response.message
-          : "Alamat gagal disimpan. Silakan coba lagi.";
+          : "Gagal disimpan. Silakan coba lagi.";
       }
       resetTombol();
     },
