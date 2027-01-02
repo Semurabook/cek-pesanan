@@ -617,6 +617,97 @@ body{font-size:15px;line-height:1.55;letter-spacing:0}
   .bank-number{font-size:1.22rem}
 }
 
+
+
+/* SEMURA playful pattern + responsive layout */
+.stage{max-width:560px;gap:20px}
+.logo{width:190px}
+.order-card,.result{border-radius:28px}
+/* soft decorative pattern inside individual information cards */
+.shipping-address,.paket-card,.payment-total-box,.bank-box,.payment-note{
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.shipping-address{
+  background-color:#FBE6EF;
+  background-image:radial-gradient(circle at 94% 12%,rgba(255,255,255,.78) 0 5px,transparent 6px),radial-gradient(circle at 88% 24%,rgba(198,56,104,.13) 0 3px,transparent 4px),radial-gradient(circle at 8% 90%,rgba(255,255,255,.65) 0 7px,transparent 8px),linear-gradient(135deg,#F9DCE7,#F4DDF4);
+}
+.shipping-address:after{
+ content:"✦  ♡  ✧";position:absolute;right:13px;top:10px;z-index:-1;
+ color:rgba(160,91,139,.20);font-size:23px;letter-spacing:7px;transform:rotate(-9deg);pointer-events:none
+}
+.paket-card{
+ background-color:#EDE3FA;
+ background-image:radial-gradient(circle at 92% 15%,rgba(255,255,255,.9) 0 5px,transparent 6px),radial-gradient(circle at 82% 30%,rgba(118,83,162,.15) 0 3px,transparent 4px),linear-gradient(135deg,#E4D5F5,#F2EAFB);
+}
+.paket-card:after{
+ content:"✧  ·  ♡";position:absolute;right:15px;bottom:8px;color:rgba(118,83,162,.18);font-size:20px;letter-spacing:5px;pointer-events:none
+}
+.payment-total-box{
+ background-color:#F7DCE8;
+ background-image:radial-gradient(circle at 94% 12%,rgba(255,255,255,.75) 0 5px,transparent 6px),radial-gradient(circle at 8% 88%,rgba(198,56,104,.12) 0 4px,transparent 5px),linear-gradient(120deg,#F6D3E0,#E9DDF8);
+}
+.bank-box{
+ background-color:#EEE5F8;
+ background-image:radial-gradient(circle at 92% 10%,rgba(255,255,255,.8) 0 5px,transparent 6px),radial-gradient(circle at 8% 90%,rgba(118,83,162,.13) 0 4px,transparent 5px),linear-gradient(140deg,#E5D8F5,#F7F1FC);
+}
+.payment-note{
+ background-image:radial-gradient(circle at 96% 12%,rgba(255,255,255,.75) 0 5px,transparent 6px),linear-gradient(120deg,#FFF0D6,#FFF8E9);
+ text-align:center;
+}
+/* keep pattern behind readable card content */
+.shipping-address>* ,.paket-card>* ,.payment-total-box>* ,.bank-box>* ,.payment-note>*{position:relative;z-index:1}
+/* retain the existing floating page ornaments */
+.ornament{z-index:2;filter:drop-shadow(0 3px 5px rgba(150,75,115,.12));font-size:clamp(17px,2vw,25px)}
+.d1{top:8%;left:max(3%,calc((100vw - 1100px)/2))}
+.d2{top:15%;right:max(3%,calc((100vw - 1100px)/2))}
+.d3{bottom:13%;left:max(4%,calc((100vw - 1080px)/2))}
+.d4{bottom:9%;right:max(4%,calc((100vw - 1080px)/2))}
+@media(min-width:900px){
+ .page{padding:30px 24px 42px}
+ .stage{max-width:560px}
+ .order-card,.result{padding:29px 26px 25px}
+ .result-header{margin:-29px -26px 20px;padding:22px 26px 19px}
+ .result-header h2{font-size:1.42rem}
+ .field input{height:52px}
+ .btn{min-height:52px}
+}
+@media(max-width:600px){
+ .page{padding:18px 13px 26px}
+ .stage{max-width:100%;gap:15px}
+ .logo{width:164px;max-width:56%}
+ .order-card,.result{padding:22px 17px 19px;border-radius:23px}
+ .result-header{margin:-22px -17px 16px;padding:18px 17px 16px}
+ .ornament{font-size:18px;opacity:.85}
+ .d1{top:5%;left:3%}.d2{top:11%;right:3%}
+ .d3{bottom:8%;left:3%}.d4{bottom:6%;right:4%}
+}
+@media(max-width:360px){
+ .order-card,.result{padding-left:14px;padding-right:14px}
+ .result-header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+}
+
+</style>
+
+<style>
+/* Payment instruction: stronger contrast and comfortable reading */
+.payment-note{
+  background-color:#FFF0CC !important;
+  background-image:radial-gradient(circle at 96% 12%,rgba(255,255,255,.72) 0 5px,transparent 6px),linear-gradient(120deg,#FFE8B5 0%,#FFF3D8 100%) !important;
+  border:1.5px solid #E8C477 !important;
+  color:#62491F !important;
+  font-family:"Inter","Plus Jakarta Sans",sans-serif !important;
+  font-size:.88rem !important;
+  font-weight:600 !important;
+  line-height:1.7 !important;
+  letter-spacing:0 !important;
+  text-align:center !important;
+  padding:16px 18px !important;
+  box-shadow:0 5px 14px rgba(145,102,35,.08);
+}
+.payment-note b{color:#49300F !important;font-weight:800 !important}
+@media(max-width:380px){
+  .payment-note{font-size:.82rem !important;line-height:1.65 !important;padding:14px 13px !important}
+}
 </style>
 </head>
 <body>
